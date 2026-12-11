@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>For Fatima Ezzahra</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --outer-1: #7b5f7a;
+  --outer-2: #5b435b;
+  --outer-3: #3e2c40;
+  --card-bg: #e6ddf6;
+  --card-border: rgba(255, 255, 255, 0.58);
+  --ink: #0f0e12;
+  --muted: #3f3a4d;
+  --pill-border: rgba(24, 20, 34, 0.24);
+  --pill-bg: rgba(235, 226, 250, 0.55);
+  --btn-bg: #0f0e12;
+  --btn-ink: #f4effc;
+  --paper: #f7f3fd;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(214, 175, 204, 0.45), transparent 44%),
+    radial-gradient(circle at 92% 92%, rgba(164, 126, 162, 0.42), transparent 46%),
+    linear-gradient(145deg, var(--outer-1), var(--outer-2) 55%, var(--outer-3));
+}
+
+/* Flowing silk ribbons matching reference image */
+.bg-ribbons {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ribbon {
+  position: absolute;
+  width: 145vmax;
+  height: 24vmax;
+  border-radius: 999px;
+  filter: blur(22px);
+  opacity: 0.36;
+  mix-blend-mode: screen;
+}
+
+.r1 {
+  top: 14%;
+  left: -22%;
+  background: linear-gradient(90deg, rgba(226, 186, 214, 0.55), rgba(182, 224, 248, 0.55), rgba(245, 198, 226, 0.4));
+  transform: rotate(-16deg);
+  animation: driftA 12s ease-in-out infinite alternate;
+}
+
+.r2 {
+  bottom: 12%;
+  right: -24%;
+  background: linear-gradient(90deg, rgba(176, 220, 246, 0.45), rgba(242, 184, 214, 0.55), rgba(210, 174, 218, 0.45));
+  transform: rotate(14deg);
+  animation: driftB 14s ease-in-out infinite alternate;
+}
+
+@keyframes driftA {
+  0% { transform: translate(-2%, -2%) rotate(-16deg) scale(1); }
+  100% { transform: translate(4%, 3%) rotate(-12deg) scale(1.04); }
+}
+
+@keyframes driftB {
+  0% { transform: translate(2%, 2%) rotate(14deg) scale(1); }
+  100% { transform: translate(-4%, -3%) rotate(18deg) scale(1.05); }
+}
+
+.stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  height: 100%;
+  max-height: 820px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: clamp(18px, 4vw, 24px);
+  overflow: hidden;
+  box-shadow:
+    0 28px 70px rgba(24, 14, 30, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Soft left cyan & right pink mist inside card like reference */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 0% 54%, rgba(162, 232, 252, 0.65), rgba(196, 240, 255, 0.25) 36%, transparent 56%),
+    radial-gradient(ellipse at 100% 52%, rgba(255, 198, 226, 0.72), rgba(255, 224, 240, 0.25) 36%, transparent 56%);
+  z-index: 0;
+}
+
+.topbar {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 20px 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-mark {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.top-link {
+  background: none;
+  border: 0;
+  padding: 4px 2px;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Screens container */
+.screens {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.scr {
+  position: absolute;
+  inset: 0;
+  padding: 6px 20px 62px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px) scale(0.985);
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.42s;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.scr.on {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+/* Pill badges matching reference */
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  max-width: 100%;
+}
+
+.pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--pill-border);
+  background: var(--pill-bg);
+  backdrop-filter: blur(6px);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* Tall condensed display typography + glossy 3D glass heart */
+.hero-lockup {
+  position: relative;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  margin: 4px 0 14px;
+  min-height: clamp(165px, 28vh, 238px);
+}
+
+.display-word {
+  margin: 0;
+  font-family: "Anton", Impact, "Arial Narrow", sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.85;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  transform: scaleY(1.28);
+  transform-origin: center;
+  user-select: none;
+}
+
+.hero-word {
+  font-size: clamp(4.8rem, 24vw, 7.6rem);
+}
+
+.question-word {
+  font-size: clamp(3.3rem, 16.5vw, 5.2rem);
+  line-height: 0.9;
+}
+
+.glass-heart-wrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(110px, 32vw, 158px);
+  aspect-ratio: 1.06 / 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  filter: drop-shadow(0 16px 22px rgba(78, 12, 36, 0.35));
+  animation: floatHeart 3.2s ease-in-out infinite;
+}
+
+.glass-heart-wrap.small {
+  width: clamp(78px, 23vw, 110px);
+  opacity: 0.94;
+}
+
+@keyframes floatHeart {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0) scale(1); }
+  50% { transform: translate(-50%, -50%) translateY(-5px) scale(1.03); }
+}
+
+.caption {
+  margin: 0 0 16px;
+  max-width: 34ch;
+  font-size: clamp(13px, 3.5vw, 14.5px);
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.caption .underline-acc {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cta {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 28px;
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(15, 14, 18, 0.22);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+}
+
+.cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(15, 14, 18, 0.28);
+}
+
+.cta:active {
+  transform: scale(0.97);
+}
+
+/* Question screen ("Do you love me?" before letter) */
+.choice-arena {
+  position: relative;
+  width: 100%;
+  min-height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.btn-yes {
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 30px;
+  font: 600 14.5px/1 inherit;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(15, 14, 18, 0.24);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 3;
+}
+
+.btn-no {
+  background: var(--pill-bg);
+  color: var(--ink);
+  border: 1px solid var(--pill-border);
+  border-radius: 999px;
+  padding: 11px 24px;
+  font: 600 13.5px/1 inherit;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  z-index: 10;
+  transition: left 0.22s cubic-bezier(0.22, 1, 0.36, 1), top 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s ease;
+  touch-action: none;
+}
+
+.dodge-note {
+  margin-top: 8px;
+  min-height: 20px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* Envelope & Letter screens */
+.env-title {
+  margin: 0 0 14px;
+  font-family: "Caveat", cursive;
+  font-size: clamp(2rem, 8vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.env-btn {
+  position: relative;
+  width: min(74vw, 290px);
+  aspect-ratio: 3 / 2;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(155deg, #e35b87, #a62552 65%, #6d1435);
+  cursor: pointer;
+  transform: rotate(-3deg);
+  box-shadow: 0 20px 38px rgba(64, 12, 32, 0.36);
+  transition: transform 0.35s ease;
+}
+
+.env-btn:hover {
+  transform: rotate(-1deg) translateY(-3px);
+}
+
+.env-flap {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 62%;
+  background: linear-gradient(180deg, #ef6d97, #bc3360);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.env-btn.open .env-flap {
+  transform: rotateX(180deg);
+}
+
+.env-seal {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  transform: translate(-50%, -50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: "Caveat", cursive;
+  font-size: 24px;
+  font-weight: 700;
+  color: #3d2808;
+  background: radial-gradient(circle at 32% 28%, #fff1b8, #ddb05c 62%, #9e6e24);
+  box-shadow: 0 4px 12px rgba(20, 8, 14, 0.45);
+  transition: opacity 0.35s ease;
+}
+
+.env-btn.open .env-seal {
+  opacity: 0;
+}
+
+.env-hint {
+  margin: 18px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.letter-sheet {
+  width: 100%;
+  max-width: 390px;
+  background: var(--paper);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 20px 20px 18px;
+  text-align: left;
+  font-family: "Caveat", cursive;
+  font-size: clamp(1.35rem, 5.2vw, 1.65rem);
+  font-weight: 500;
+  line-height: 1.28;
+  box-shadow: 0 14px 32px rgba(24, 12, 36, 0.16);
+}
+
+.letter-sheet p {
+  margin: 0 0 0.55em;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: lineIn 0.7s ease forwards;
+  animation-delay: calc(var(--i) * 0.75s);
+}
+
+.letter-sheet p:last-child {
+  margin-bottom: 0;
+  text-align: right;
+  font-weight: 700;
+}
+
+@keyframes lineIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Final screen ("I love you too so much") */
+.finale-sub {
+  margin: 6px 0 16px;
+  max-width: 29ch;
+  font-size: clamp(13.5px, 3.6vw, 15px);
+  line-height: 1.48;
+  color: var(--muted);
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: -36px;
+  pointer-events: none;
+  color: #dc386d;
+  filter: drop-shadow(0 4px 10px rgba(220, 56, 109, 0.28));
+  animation: riseHeart var(--dur, 5s) linear forwards;
+  z-index: 3;
+}
+
+@keyframes riseHeart {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg) scale(0.85);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translateY(-52dvh) translateX(var(--sway, 14px)) rotate(12deg) scale(1.05);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-108dvh) translateX(calc(var(--sway, 14px) * -0.6)) rotate(-10deg) scale(1);
+    opacity: 0;
+  }
+}
+
+/* End-credits strip ("THE END" style + 20 languages, 1s step each) */
+.credits-box {
+  width: 100%;
+  max-width: 390px;
+  background: rgba(252, 249, 255, 0.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--pill-border);
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: 0 14px 30px rgba(20, 12, 32, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.credits-kicker {
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.credits-stage {
+  position: relative;
+  width: 100%;
+  min-height: 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 8px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.credit-phrase {
+  font-family: "Caveat", cursive;
+  font-size: clamp(1.75rem, 6.8vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(8px) scale(0.97);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.credit-phrase.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.credit-lang {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.credits-counter {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Sound toggle button */
+.snd-btn {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--pill-border);
+  background: var(--pill-bg);
+  backdrop-filter: blur(10px);
+  color: var(--ink);
+  font-size: 16px;
+  cursor: pointer;
+  z-index: 25;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 20px rgba(15, 8, 22, 0.22);
+}
+
+.snd-btn[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ribbon, .glass-heart-wrap, .floating-heart, .letter-sheet p {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .scr, .env-flap, .btn-yes, .btn-no, .cta, .credit-phrase {
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-ribbons" aria-hidden="true">
+  <div class="ribbon r1"></div>
+  <div class="ribbon r2"></div>
+</div>
+
+<main class="stage">
+  <section class="card" id="card" aria-live="polite">
+    <header class="topbar">
+      <span class="brand">
+        <span class="brand-mark">K</span>
+        <span>from Khalil</span>
+      </span>
+      <button class="top-link" type="button" id="top-start">Start →</button>
+    </header>
+
+    <div class="screens">
+      <!-- 1. Opening screen -->
+      <div class="scr on" id="s-intro">
+        <div class="pills">
+          <span class="pill">For Fatima Ezzahra</span>
+          <span class="pill">Sincere</span>
+          <span class="pill">Honest</span>
+          <span class="pill">From the heart</span>
+        </div>
+
+        <div class="hero-lockup">
+          <h1 class="display-word hero-word">SORRY</h1>
+          <div class="glass-heart-wrap" aria-hidden="true">
+            <svg viewBox="0 0 120 112" width="100%" height="100%">
+              <defs>
+                <radialGradient id="glassBody" cx="35%" cy="28%" r="76%">
+                  <stop offset="0%" stop-color="#ffdce9" stop-opacity="0.96" />
+                  <stop offset="36%" stop-color="#f2598a" stop-opacity="0.86" />
+                  <stop offset="76%" stop-color="#b31f52" stop-opacity="0.92" />
+                  <stop offset="100%" stop-color="#580b28" stop-opacity="0.98" />
+                </radialGradient>
+                <linearGradient id="glassRim" x1="15%" y1="10%" x2="85%" y2="90%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98" />
+                  <stop offset="45%" stop-color="#ffc6df" stop-opacity="0.48" />
+                  <stop offset="100%" stop-color="#ff85b4" stop-opacity="0.88" />
+                </linearGradient>
+                <linearGradient id="shineBand" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.86" />
+                  <stop offset="65%" stop-color="#ffffff" stop-opacity="0.14" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path d="M60 103 C22 76 6 52 14 28 C20 11 40 8 54 21 C57 24 59 27 60 30 C61 27 63 24 66 21 C80 8 100 11 106 28 C114 52 98 76 60 103 Z"
+                    fill="url(#glassBody)" stroke="url(#glassRim)" stroke-width="2.5" />
+              <ellipse cx="38" cy="34" rx="16" ry="10" transform="rotate(-26 38 34)" fill="url(#shineBand)" />
+              <circle cx="82" cy="31" r="6" fill="#ffffff" fill-opacity="0.48" />
+              <path d="M27 56 C38 72 50 84 60 93 C70 84 82 72 93 56" fill="none" stroke="#ffd4e6" stroke-opacity="0.48" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+
+        <p class="caption">
+          Your special little note for <span class="underline-acc">Fatima Ezzahra</span> before the letter.
+        </p>
+
+        <button class="cta" type="button" id="btn-begin">Continue</button>
+      </div>
+
+      <!-- 2. "Do you love me?" BEFORE the letter -->
+      <div class="scr" id="s-question">
+        <div class="pills">
+          <span class="pill">Before the letter</span>
+          <span class="pill">Be honest</span>
+        </div>
+
+        <div class="hero-lockup">
+          <h2 class="display-word question-word">DO YOU<br>LOVE ME?</h2>
+          <div class="glass-heart-wrap small" aria-hidden="true">
+            <svg viewBox="0 0 120 112" width="100%" height="100%">
+              <path d="M60 103 C22 76 6 52 14 28 C20 11 40 8 54 21 C57 24 59 27 60 30 C61 27 63 24 66 21 C80 8 100 11 106 28 C114 52 98 76 60 103 Z"
+                    fill="url(#glassBody)" stroke="url(#glassRim)" stroke-width="2.5" />
+              <ellipse cx="38" cy="34" rx="15" ry="9" transform="rotate(-26 38 34)" fill="url(#shineBand)" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="choice-arena" id="choice-arena">
+          <button class="btn-yes" type="button" id="btn-yes">Yes</button>
+          <button class="btn-no" type="button" id="btn-no">No</button>
+        </div>
+
+        <div class="dodge-note" id="dodge-note">Tap Yes to unlock your letter</div>
+      </div>
+
+      <!-- 3. Sealed envelope -->
+      <div class="scr" id="s-envelope">
+        <h2 class="env-title">You have a letter</h2>
+        <button class="env-btn" type="button" id="btn-env" aria-label="Open the sealed envelope">
+          <span class="env-flap" aria-hidden="true"></span>
+          <span class="env-seal" aria-hidden="true">K</span>
+        </button>
+        <p class="env-hint">Tap the seal to open</p>
+      </div>
+
+      <!-- 4. Sincere letter -->
+      <div class="scr" id="s-letter">
+        <article class="letter-sheet">
+          <p style="--i:0">To Fatima Ezzahra,</p>
+          <p style="--i:1">I’m sorry. Truly sorry for hurting you, and for every word that made your heart heavy.</p>
+          <p style="--i:2">You deserve patience, kindness, and honesty, and I didn’t give you enough. I’m learning, and I promise to do better.</p>
+          <p style="--i:3">Please forgive me.</p>
+          <p style="--i:4">— Khalil</p>
+        </article>
+        <button class="cta" type="button" id="btn-after-letter" style="margin-top: 16px;">Next</button>
+      </div>
+
+      <!-- 5. Final screen AFTER the letter + 20-language credits strip -->
+      <div class="scr" id="s-final">
+        <div class="pills">
+          <span class="pill">Always</span>
+          <span class="pill">Fatima Ezzahra</span>
+        </div>
+
+        <div class="hero-lockup" style="min-height: 112px; margin: 2px 0 8px;">
+          <h2 class="display-word question-word">I LOVE YOU<br>TOO SO MUCH</h2>
+          <div class="glass-heart-wrap small" aria-hidden="true">
+            <svg viewBox="0 0 120 112" width="100%" height="100%">
+              <path d="M60 103 C22 76 6 52 14 28 C20 11 40 8 54 21 C57 24 59 27 60 30 C61 27 63 24 66 21 C80 8 100 11 106 28 C114 52 98 76 60 103 Z"
+                    fill="url(#glassBody)" stroke="url(#glassRim)" stroke-width="2.5" />
+              <ellipse cx="38" cy="34" rx="15" ry="9" transform="rotate(-26 38 34)" fill="url(#shineBand)" />
+            </svg>
+          </div>
+        </div>
+
+        <p class="finale-sub">
+          I’ll never take your heart for granted. <strong>— Khalil</strong>
+        </p>
+
+        <div class="credits-box" aria-label="I love you in 20 languages">
+          <div class="credits-kicker">THE END • 20 LANGUAGES</div>
+          <div class="credits-stage">
+            <div class="credit-phrase show" id="credit-phrase">I love you</div>
+            <div class="credit-lang" id="credit-lang">English</div>
+          </div>
+          <div class="credits-counter" id="credits-counter">1 / 20</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<button class="snd-btn" type="button" id="snd-btn" aria-label="Toggle music" hidden>♪</button>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const card = $('#card');
+const screens = document.querySelectorAll('.scr');
+
+function goTo(id) {
+  screens.forEach((el) => el.classList.toggle('on', el.id === id));
+  const active = document.getElementById(id);
+  if (active) active.scrollTop = 0;
+}
+
+/* Gentle Web Audio melody */
+let ac = null, master = null, timer = null, step = 0, playing = false;
+const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
+const prog = [
+  [57, 64, 69, 72, 76],
+  [53, 60, 65, 69, 72],
+  [48, 55, 60, 64, 67],
+  [52, 59, 64, 67, 71]
+];
+
+function playTone(midi, dur, vol, type) {
+  if (!ac || ac.state !== 'running') return;
+  const now = ac.currentTime + 0.04;
+  const osc = ac.createOscillator();
+  const gain = ac.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(hz(midi), now);
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.linearRampToValueAtTime(vol, now + 0.03);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+  osc.connect(gain);
+  gain.connect(master);
+  osc.start(now);
+  osc.stop(now + dur + 0.08);
+}
+
+function tickMusic() {
+  const chord = prog[Math.floor(step / 8) % 4];
+  const idx = step % 8;
+  playTone(chord[[0, 2, 1, 3, 2, 4, 3, 2][idx]], 2.2, 0.11, 'triangle');
+  if (idx === 0) playTone(chord[0] - 12, 3.6, 0.16, 'sine');
+  if (idx === 4) playTone(chord[4] + (step % 16 < 8 ? 0 : -2), 2.8, 0.08, 'sine');
+  step++;
+}
+
+function initAudio() {
+  if (ac) return;
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    ac = new AudioCtx();
+    const out = ac.createGain();
+    out.gain.value = 0.75;
+    out.connect(ac.destination);
+
+    master = ac.createGain();
+    master.connect(out);
+
+    const delay = ac.createDelay();
+    const fb = ac.createGain();
+    delay.delayTime.value = 0.38;
+    fb.gain.value = 0.42;
+    master.connect(delay);
+    delay.connect(fb);
+    fb.connect(delay);
+    delay.connect(out);
+
+    timer = setInterval(tickMusic, 560);
+    playing = true;
+    $('#snd-btn').hidden = false;
+  } catch (_) {}
+}
+
+$('#snd-btn').addEventListener('click', () => {
+  if (!ac) return;
+  if (playing) {
+    ac.suspend();
+    playing = false;
+    $('#snd-btn').style.opacity = '0.45';
+  } else {
+    ac.resume();
+    playing = true;
+    $('#snd-btn').style.opacity = '1';
+  }
+});
+
+/* Navigation flow: Intro -> "Do you love me?" -> Envelope -> Letter -> "I love you too so much" */
+$('#btn-begin').addEventListener('click', () => {
+  initAudio();
+  goTo('s-question');
+});
+
+$('#top-start').addEventListener('click', () => {
+  initAudio();
+  resetNoButton();
+  goTo('s-question');
+});
+
+/* Playful dodging "No" button strictly inside the card bounds */
+const btnNo = $('#btn-no');
+const btnYes = $('#btn-yes');
+const dodgeNote = $('#dodge-note');
+let dodges = 0;
+let lastFleeAt = 0;
+
+const dodgeMessages = [
+  'Nice try 😄',
+  'That button is shy!',
+  'Almost had it!',
+  'No escape 😉',
+  'Just tap Yes!'
+];
+
+function resetNoButton() {
+  btnNo.style.position = '';
+  btnNo.style.left = '';
+  btnNo.style.top = '';
+  btnYes.style.transform = '';
+  dodges = 0;
+  dodgeNote.textContent = 'Tap Yes to unlock your letter';
+}
+
+function moveNoAway(pointerX = 0, pointerY = 0) {
+  const now = performance.now();
+  if (now - lastFleeAt < 90) return;
+  lastFleeAt = now;
+
+  const cardRect = card.getBoundingClientRect();
+  const noRect = btnNo.getBoundingClientRect();
+  const yesRect = btnYes.getBoundingClientRect();
+
+  const pad = 16;
+  const maxX = Math.max(pad, cardRect.width - noRect.width - pad);
+  const minY = 68;
+  const maxY = Math.max(minY + 10, cardRect.height - noRect.height - 64);
+
+  if (btnNo.style.position !== 'fixed') {
+    btnNo.style.position = 'fixed';
+    btnNo.style.left = `${noRect.left}px`;
+    btnNo.style.top = `${noRect.top}px`;
+    void btnNo.offsetWidth;
+  }
+
+  let bestRelX = pad;
+  let bestRelY = minY;
+  let bestScore = -1;
+
+  for (let i = 0; i < 45; i++) {
+    const relX = pad + Math.random() * Math.max(10, maxX - pad);
+    const relY = minY + Math.random() * Math.max(10, maxY - minY);
+    const absX = cardRect.left + relX;
+    const absY = cardRect.top + relY;
+
+    const centerX = absX + noRect.width / 2;
+    const centerY = absY + noRect.height / 2;
+    const distPointer = Math.hypot(centerX - pointerX, centerY - pointerY);
+
+    const overlapsYes = !(
+      absX > yesRect.right + 14 ||
+      absX + noRect.width < yesRect.left - 14 ||
+      absY > yesRect.bottom + 14 ||
+      absY + noRect.height < yesRect.top - 14
+    );
+
+    const score = distPointer - (overlapsYes ? 500 : 0);
+    if (score > bestScore) {
+      bestScore = score;
+      bestRelX = relX;
+      bestRelY = relY;
+    }
+    if (distPointer > 135 && !overlapsYes) break;
+  }
+
+  btnNo.style.left = `${cardRect.left + bestRelX}px`;
+  btnNo.style.top = `${cardRect.top + bestRelY}px`;
+
+  dodges++;
+  const yesScale = 1 + Math.min(dodges, 7) * 0.055;
+  btnYes.style.transform = `scale(${yesScale})`;
+  dodgeNote.textContent = dodgeMessages[(dodges - 1) % dodgeMessages.length];
+}
+
+['pointerenter', 'pointerdown', 'touchstart', 'focus', 'click'].forEach((evt) => {
+  btnNo.addEventListener(evt, (e) => {
+    e.preventDefault();
+    const touch = e.touches && e.touches[0];
+    const px = touch ? touch.clientX : (e.clientX || window.innerWidth / 2);
+    const py = touch ? touch.clientY : (e.clientY || window.innerHeight / 2);
+    moveNoAway(px, py);
+  }, { passive: false });
+});
+
+document.addEventListener('pointermove', (e) => {
+  if (!$('#s-question').classList.contains('on')) return;
+  const r = btnNo.getBoundingClientRect();
+  const cx = r.left + r.width / 2;
+  const cy = r.top + r.height / 2;
+  if (Math.hypot(e.clientX - cx, e.clientY - cy) < 72) {
+    moveNoAway(e.clientX, e.clientY);
+  }
+});
+
+/* Yes -> go to envelope & letter */
+btnYes.addEventListener('click', () => {
+  initAudio();
+  btnNo.style.position = '';
+  btnNo.style.left = '';
+  btnNo.style.top = '';
+  goTo('s-envelope');
+});
+
+/* Open envelope -> read letter */
+const btnEnv = $('#btn-env');
+btnEnv.addEventListener('click', () => {
+  initAudio();
+  if (btnEnv.classList.contains('open')) return;
+  btnEnv.classList.add('open');
+  setTimeout(() => {
+    goTo('s-letter');
+  }, 950);
+});
+
+/* After letter -> "I love you too so much" + 20-language strip every 1s */
+const love20 = [
+  { text: 'I love you', lang: 'English' },
+  { text: 'أحبك', lang: 'Arabic' },
+  { text: 'Je t’aime', lang: 'French' },
+  { text: 'Te quiero', lang: 'Spanish' },
+  { text: 'Ti amo', lang: 'Italian' },
+  { text: 'Ich liebe dich', lang: 'German' },
+  { text: 'Eu te amo', lang: 'Portuguese' },
+  { text: 'Я тебя люблю', lang: 'Russian' },
+  { text: '愛してる', lang: 'Japanese' },
+  { text: '사랑해', lang: 'Korean' },
+  { text: '我爱你', lang: 'Mandarin' },
+  { text: 'Seni seviyorum', lang: 'Turkish' },
+  { text: 'Ik hou van jou', lang: 'Dutch' },
+  { text: 'S’agapo', lang: 'Greek' },
+  { text: 'Kocham cię', lang: 'Polish' },
+  { text: 'Jag älskar dig', lang: 'Swedish' },
+  { text: 'Main tumse pyaar karta hoon', lang: 'Hindi' },
+  { text: 'Miluji tě', lang: 'Czech' },
+  { text: 'Te iubesc', lang: 'Romanian' },
+  { text: 'Mahal kita', lang: 'Tagalog' }
+];
+
+let creditsTimer = null;
+
+function startLoveCredits() {
+  clearInterval(creditsTimer);
+  const phraseEl = $('#credit-phrase');
+  const langEl = $('#credit-lang');
+  const countEl = $('#credits-counter');
+  let idx = 0;
+
+  function renderItem(i) {
+    phraseEl.classList.remove('show');
+    setTimeout(() => {
+      phraseEl.textContent = love20[i].text;
+      langEl.textContent = love20[i].lang;
+      countEl.textContent = `${i + 1} / ${love20.length}`;
+      phraseEl.classList.add('show');
+    }, 110);
+  }
+
+  renderItem(0);
+  creditsTimer = setInterval(() => {
+    idx = (idx + 1) % love20.length;
+    renderItem(idx);
+  }, 1000);
+}
+
+$('#btn-after-letter').addEventListener('click', () => {
+  goTo('s-final');
+  spawnHearts(26);
+  startLoveCredits();
+});
+
+function spawnHearts(count) {
+  const finalScr = $('#s-final');
+  for (let i = 0; i < count; i++) {
+    const h = document.createElement('span');
+    h.className = 'floating-heart';
+    h.textContent = '♥';
+    const leftPct = 6 + Math.random() * 88;
+    const size = 15 + Math.random() * 20;
+    const dur = 3.8 + Math.random() * 3.4;
+    const delay = Math.random() * 2.2;
+    const sway = (Math.random() > 0.5 ? 1 : -1) * (10 + Math.random() * 22);
+    h.style.cssText = `left:${leftPct}%;font-size:${size}px;--dur:${dur}s;--sway:${sway}px;animation-delay:${delay}s;`;
+    finalScr.appendChild(h);
+    setTimeout(() => h.remove(), (dur + delay + 0.5) * 1000);
+  }
+}
+</script>
+</body>
+</html>
